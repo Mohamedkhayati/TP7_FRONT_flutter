@@ -1,5 +1,3 @@
-import 'package:animated_text_kit/animated_text_kit.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tp70/template/navbar.dart';
 
@@ -8,52 +6,18 @@ class Dashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: NavBar('Dashboard'),
-      backgroundColor: Colors.deepPurple,
       drawer: Drawer(
         child: ListView(
-          // Important: Remove any padding from the ListView.
           padding: EdgeInsets.zero,
           children: [
-            const SizedBox(
-              height: 50.0,
-            ),
-            ListTile(
-              title: const Text('Etudiant'),
-              onTap: () {
-                Navigator.pushNamed(context, '/students');
-              },
-            ),
-            ListTile(
-              title: const Text('Classes'),
-              onTap: () {
-                Navigator.pushNamed(context, '/class');
-              },
-            ),
-            ListTile(
-              title: const Text('Formations'),
-              onTap: () {
-                Navigator.pushNamed(context, '/formation');
-              },
-            ),
+            DrawerHeader(decoration: BoxDecoration(color: Colors.deepPurple), child: Text('Menu', style: TextStyle(color: Colors.white, fontSize: 24))),
+            ListTile(leading: Icon(Icons.person), title: Text('Étudiants'), onTap: () => Navigator.pushNamed(context, '/students')),
+            ListTile(leading: Icon(Icons.class_), title: Text('Classes'), onTap: () => Navigator.pushNamed(context, '/class')),
+            ListTile(leading: Icon(Icons.school), title: Text('Formations'), onTap: () => Navigator.pushNamed(context, '/formation')),
           ],
         ),
       ),
-      body: Center(
-        child: SizedBox(
-          child: DefaultTextStyle(
-            style: const TextStyle(
-              fontSize: 30.0,
-              fontFamily: 'Agne',
-            ),
-            child: AnimatedTextKit(
-              animatedTexts: [
-                TypewriterAnimatedText('Welcome Back'),
-                TypewriterAnimatedText('Dashboard'),
-              ],
-            ),
-          ),
-        ),
-      ),
+      body: Center(child: Text("Welcome to School Management!", style: TextStyle(fontSize: 24))),
     );
   }
 }
